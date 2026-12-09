@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\SystemD;
+namespace nonini\systemd;
 
 use Exception;
 use InvalidArgumentException;
@@ -40,7 +40,6 @@ class NotifySystemD
     protected $notificationSocket;
 
     /**
-     * NotifySystemD constructor.
      * @param string $notifySocket
      * @param int $intervalSecs
      */
@@ -250,7 +249,7 @@ class NotifySystemD
     public function send(array $params)
     {
         if ($this->failed) {
-            throw new RuntimeException('Cannot notify SystemD after failing');
+            throw new RuntimeException('Cannot notify systemd after failing');
         }
 
         $this->notificationSocket->send($params);

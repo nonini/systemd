@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\SystemD;
+namespace nonini\systemd;
 
 class systemd
 {

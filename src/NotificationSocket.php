@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\SystemD;
+namespace nonini\systemd;
 
 use RuntimeException;
 use function file_exists;
@@ -45,13 +45,13 @@ class NotificationSocket
             $error = \socket_last_error($this->socket);
 
             throw new RuntimeException(
-                "Failed to send to SystemD: " . \socket_strerror($error),
+                "Failed to send to systemd: " . \socket_strerror($error),
                 $error
             );
         }
         if ($result !== $length) {
             throw new RuntimeException(
-                "Wanted to send $length Bytes to SystemD, only $result have been sent"
+                "Wanted to send $length Bytes to systemd, only $result have been sent"
             );
         }
     }
