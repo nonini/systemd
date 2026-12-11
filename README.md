@@ -7,8 +7,8 @@ automatically if required from the environment. You're responsible for calling
 
 Watchdog notifications will fire automagically based on whether `systemd` is
 running your daemon or not. In case we cannot detect systemd through our
-ENVironment, nothing happens - and the `ifRequired()` factory method will return
-`false`.
+ENVironment, nothing happens - and the `notificationSocket()` factory method
+will return `null`.
 
 Usage
 -----
@@ -16,13 +16,12 @@ Usage
 ```php
 <?php
 
-use nonini\systemd\NotifySystemD;
+use nonini\systemd\systemd;
 use React\EventLoop\Loop;
 
-$loop = Loop::create();
-if ($notifier = NotifySystemD::ifRequired($loop)) {
+if ($notifier = systemd::notificationSocket()()) {
     $notifier->setReady('My process is ready');
-    $loop->addTimer(10, function () use ($notifier) {
+    Loop::addTimer(10, function () use ($notifier) {
         $notifier->setStatus('Process status changed');
     });
 }
@@ -32,6 +31,9 @@ Loop::run();
 
 Changes
 -------
+
+### v0.6.0
+* API changed
 
 ### v0.5.0
 * moved to a new namespace
