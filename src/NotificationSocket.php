@@ -147,7 +147,7 @@ class NotificationSocket
     /**
      * Send custom parameters to systemd
      */
-    protected function sendMessage(NotificationMessage $message): void
+    public function sendMessage(NotificationMessage $message): void
     {
         $messageString = (string) $message;
         $length = strlen($messageString);
